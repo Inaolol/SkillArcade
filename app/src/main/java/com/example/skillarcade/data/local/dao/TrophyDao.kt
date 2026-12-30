@@ -18,6 +18,6 @@ interface TrophyDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(trophies: List<TrophyEntity>)
 
-    @Query("UPDATE trophies SET isUnlocked = 1, unlockedAt = :timestamp WHERE id = :trophyId")
+    @Query("UPDATE trophies SET isUnlocked = 1, unlockedAt = :timestamp WHERE id = :trophyId AND isUnlocked = 0")
     suspend fun unlock(trophyId: String, timestamp: Long)
 }

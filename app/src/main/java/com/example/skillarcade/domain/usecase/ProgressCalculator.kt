@@ -19,4 +19,24 @@ class ProgressCalculator {
 
     fun totalXpFromLessons(lessons: List<Lesson>): Int =
         lessons.filter { it.isCompleted }.sumOf { it.xpReward }
+
+    /**
+     * Computes the updated daily streak based on UTC calendar days between [lastActiveDate] and [now].
+     * Preserves an active streak on same-day completions, increments on consecutive days,
+     * and resets to 1 after a multi-day gap.
+     */
+    fun calculateStreak(currentStreak: Int, lastActiveDate: Long, now: Long): Int {
+        if (lastActiveDate <= 0L) return maxOf(currentStreak, 1)
+        val lastDay = lastActiveDate / MILLIS_PER_DAY
+        val currentDay = now / MILLIS_PER_DAY
+        return when {
+            currentDay <= lastDay -> maxOf(currentStreak, 1)
+            currentDay == lastDay + 1L -> currentStreak + 1
+            else -> 1
+        }
+    }
+
+    companion object {
+        private const val MILLIS_PER_DAY = 86_400_000L
+    }
 }

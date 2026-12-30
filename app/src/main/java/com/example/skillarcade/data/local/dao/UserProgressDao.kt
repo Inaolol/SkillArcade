@@ -23,4 +23,7 @@ interface UserProgressDao {
 
     @Query("UPDATE user_progress SET coursesCompleted = coursesCompleted + 1 WHERE id = :id")
     suspend fun incrementCoursesCompleted(id: String)
+
+    @Query("UPDATE user_progress SET streak = :streak WHERE id = :id")
+    suspend fun updateStreak(id: String, streak: Int)
 }

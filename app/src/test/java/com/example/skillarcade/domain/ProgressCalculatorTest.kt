@@ -108,7 +108,36 @@ class ProgressCalculatorTest {
         assertEquals(0, calculator.totalXpFromLessons(lessons))
     }
 
+    // ── calculateStreak ───────────────────────────────────────────────────────
+
+    @Test
+    fun `calculateStreak starts streak at 1 when user has no prior activity`() {
+        assertEquals(1, calculator.calculateStreak(currentStreak = 0, lastActiveDate = 0L, now = DAY_1))
+    }
+
+    @Test
+    fun `calculateStreak preserves existing streak on same-day activity`() {
+        assertEquals(12, calculator.calculateStreak(currentStreak = 12, lastActiveDate = DAY_1, now = DAY_1 + 3_600_000L))
+    }
+
+    @Test
+    fun `calculateStreak increments streak on consecutive day`() {
+        assertEquals(6, calculator.calculateStreak(currentStreak = 5, lastActiveDate = DAY_1, now = DAY_2))
+    }
+
+    @Test
+    fun `calculateStreak resets streak to 1 after multi-day gap`() {
+        assertEquals(1, calculator.calculateStreak(currentStreak = 5, lastActiveDate = DAY_1, now = DAY_4))
+    }
+
     // ── helpers ───────────────────────────────────────────────────────────────
+
+    private companion object {
+        const val DAY_MS = 86_400_000L
+        const val DAY_1 = 20_000L * DAY_MS + 1_000L
+        const val DAY_2 = 20_001L * DAY_MS + 1_000L
+        const val DAY_4 = 20_003L * DAY_MS + 1_000L
+    }
 
     private fun makeCourse(totalLessons: Int, completedLessons: Int) = Course(
         id = "c1",

@@ -22,7 +22,7 @@ import com.example.skillarcade.data.local.entities.UserProgressEntity
         UserProgressEntity::class
     ],
     version = 4,
-    exportSchema = false
+    exportSchema = true
 )
 abstract class SkillArcadeDatabase : RoomDatabase() {
     abstract fun courseDao(): CourseDao
