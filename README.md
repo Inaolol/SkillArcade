@@ -34,7 +34,7 @@ SkillArcade was born out of frustration with dry, uninspiring learning platforms
 | **Dependency Injection** | Hilt | 2.59.2 |
 | **Database** | Room | 2.8.4 |
 | **Navigation** | Navigation Compose | 2.9.8 |
-| **Image Loading** | Coil | 3.0.0-rc01 |
+| **Image Loading** | Coil | 3.3.0 |
 | **Architecture** | Clean Architecture / MVI-ish | - |
 
 ## 📐 Document Structure & Architecture

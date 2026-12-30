@@ -1,6 +1,7 @@
 package com.example.skillarcade.di
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import androidx.room.Room
 import com.example.skillarcade.data.local.SkillArcadeDatabase
 import com.example.skillarcade.data.local.dao.CourseDao
@@ -22,12 +23,16 @@ object DatabaseModule {
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): SkillArcadeDatabase {
-        return Room.databaseBuilder(
+        val builder = Room.databaseBuilder(
             context,
             SkillArcadeDatabase::class.java,
             "skillarcade.db"
-        ).fallbackToDestructiveMigration(true)
-            .build()
+        )
+        val isDebuggable = (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        if (isDebuggable) {
+            builder.fallbackToDestructiveMigration(dropAllTables = true)
+        }
+        return builder.build()
     }
 
     @Provides
